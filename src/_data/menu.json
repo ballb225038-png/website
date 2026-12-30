@@ -1,0 +1,34 @@
+[
+  {
+    "url": "/",
+    "label": "Home"
+  },
+  {
+    "url": "/about/",
+    "label": "About"
+  },
+  {
+    "url": "/book/",
+    "label": "Book"
+  },
+  {
+    "url": "/blog/",
+    "label": "Blog"
+  },
+  {
+    "url": "/my-experiences-with-god/",
+    "label": "My Experiences with God"
+  },
+  {
+    "url": "/podcast/",
+    "label": "Podcast"
+  },
+  {
+    "url": "/press-and-interviews/",
+    "label": "Press and Interviews"
+  },
+  {
+    "url": "/contact/",
+    "label": "Contact"
+  }
+]

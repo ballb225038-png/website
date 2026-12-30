@@ -1,0 +1,15 @@
+{% set vid = v.url | ytId %}
+<article class="video" data-reveal>
+  <a class="yt" href="https://www.youtube.com/watch?v={{ vid }}" target="_blank" rel="noopener" data-id="{{ vid }}" aria-label="Play video: {{ v.title }}">
+    {% if v.thumbnail %}<img src="{{ v.thumbnail }}" alt="" loading="lazy" decoding="async">
+    {% elif not env.preview %}<img src="https://i.ytimg.com/vi/{{ vid }}/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+    {% else %}<span class="yt-ph" aria-hidden="true">{{ v.title }}</span>{% endif %}
+    <span class="play"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+  </a>
+  <div>
+    <h3>{{ v.title }}</h3>
+    <p class="vmeta">{% if v.language and v.language != "English" %}<span class="chip">{{ v.language }}</span>{% endif %}<span>{{ v.channel or "YouTube" }}{% if v.date %} · {{ v.date | date('month') }}{% endif %}</span></p>
+    {% if v.guest %}<p class="desc">With {{ v.guest }}</p>{% endif %}
+    {% if v.description %}<p class="desc">{{ v.description }}</p>{% endif %}
+  </div>
+</article>

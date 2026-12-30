@@ -1,0 +1,16 @@
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="/" aria-label="{{ site.name }}, home">
+      <span class="brand-name">{{ site.name }}</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      {% for l in menu %}<a href="{{ l.url }}"{% if page.url | isActive(l.url) %} aria-current="page"{% endif %}>{{ l.label }}</a>{% endfor %}
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr">Menu</span></button>
+  </div>
+</header>
+<div class="menu" id="menu">
+  <nav aria-label="Mobile">
+    {% for l in menu %}<a href="{{ l.url }}"{% if page.url | isActive(l.url) %} aria-current="page"{% endif %}>{{ l.label }}</a>{% endfor %}
+  </nav>
+</div>

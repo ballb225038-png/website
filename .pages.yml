@@ -1,0 +1,311 @@
+# Pages CMS configuration: this is what you see and edit at app.pagescms.org.
+# Every save becomes a commit on GitHub, and the site rebuilds itself in about a minute.
+
+media:
+  input: src/assets/uploads
+  output: /assets/uploads
+
+settings:
+  content:
+    merge: true
+
+content:
+  # ---------------- Blog ----------------
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: src/posts
+    exclude: [posts.11tydata.js]
+    view:
+      fields: [title, date, topic, draft]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: topic
+        label: Topic
+        description: Posts are grouped into topic pages automatically. To add a new topic, add it to this list in Configuration.
+        type: select
+        required: true
+        options:
+          values: [Law, Politics, Policy, History, Tamil Nadu, Life]
+      - name: summary
+        label: One-line summary
+        description: Shown on the Blog page and when the post is shared.
+        type: text
+      - name: image
+        label: Cover image (optional)
+        type: image
+      - name: draft
+        label: Hide this post (draft)
+        description: Turn on to keep a post off the live site while you work on it.
+        type: boolean
+        default: false
+      - name: body
+        label: Post
+        description: Add pictures and links with the toolbar. A YouTube or X link on a line of its own becomes an embedded video or post.
+        type: rich-text
+
+  # ---------------- My Experiences with God ----------------
+  - name: spirituality
+    label: My Experiences with God posts
+    type: collection
+    path: src/spirituality
+    exclude: [spirituality.11tydata.js]
+    view:
+      fields: [title, date, topic, draft]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: topic
+        label: Topic
+        description: Shown on each post and used for the topic buttons on the page. To add a topic, add it to this list in Configuration.
+        type: select
+        options:
+          values: [Temples, Pilgrimages, Festivals, Scripture, Philosophy, Reflections]
+      - name: summary
+        label: One-line summary
+        type: text
+      - name: image
+        label: Cover image (optional)
+        description: Shown in the golden arch at the top of the post and on its card.
+        type: image
+      - name: draft
+        label: Hide this post (draft)
+        type: boolean
+        default: false
+      - name: body
+        label: Post
+        description: Add pictures and links with the toolbar. A YouTube or X link on a line of its own becomes an embedded video or post.
+        type: rich-text
+
+  # ---------------- Press ----------------
+  - name: press
+    label: Press (Press and Interviews page)
+    type: file
+    path: src/_data/press.json
+    list: true
+    fields:
+      - name: outlet
+        label: Publication
+        type: string
+        required: true
+      - name: title
+        label: Headline or description
+        type: string
+        required: true
+      - name: url
+        label: Link to the article
+        type: string
+        required: true
+      - name: date
+        label: Date of publication
+        description: Leave empty if you do not know it; the article is then listed last, without a date.
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: language
+        label: Language
+        type: select
+        options:
+          values: [English, Tamil, Hindi, Other]
+      - name: note
+        label: One-line note (optional)
+        type: text
+      - name: featured
+        label: Show this one at the top
+        type: boolean
+        default: false
+
+  # ---------------- Interviews ----------------
+  - name: interviews
+    label: Interviews (Press and Interviews page)
+    type: file
+    path: src/_data/interviews.json
+    list: true
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: url
+        label: YouTube link
+        description: Paste the normal YouTube link. Every video plays from the beginning; any start time in the link is ignored.
+        type: string
+        required: true
+      - name: channel
+        label: Channel or show
+        type: string
+      - name: date
+        label: Date
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: language
+        label: Language
+        type: select
+        options:
+          values: [English, Tamil, Hindi, Other]
+      - name: thumbnail
+        label: Thumbnail image (optional)
+        description: Shown before the video plays. If left empty, the live site uses YouTube's own thumbnail.
+        type: image
+      - name: description
+        label: One-line description
+        type: text
+
+  # ---------------- Podcast episodes ----------------
+  - name: podcast
+    label: Podcast episodes (YouTube)
+    type: file
+    path: src/_data/podcast.json
+    list: true
+    fields:
+      - name: title
+        label: Episode title
+        type: string
+        required: true
+      - name: url
+        label: YouTube link
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: guest
+        label: Guest (optional)
+        type: string
+      - name: language
+        label: Language
+        type: select
+        options:
+          values: [English, Tamil, Hindi, Other]
+      - name: thumbnail
+        label: Thumbnail image (optional)
+        type: image
+      - name: description
+        label: One-line description
+        type: text
+
+  # ---------------- X posts ----------------
+  - name: xposts
+    label: Posts from X to show
+    type: file
+    path: src/_data/xposts.json
+    list: true
+    fields:
+      - name: url
+        label: Link to the post on X
+        type: string
+        required: true
+
+  # ---------------- Pages ----------------
+  - name: site
+    label: Site settings and contact
+    type: file
+    path: src/_data/site.json
+    fields:
+      - { name: name, label: Name, type: string }
+      - { name: url, label: Website address, type: string, readonly: true }
+      - { name: description, label: Description for Google and link previews, type: text }
+      - { name: hero_title, label: Line under the signature on the home page, type: string }
+      - { name: hero_intro, label: Short introduction on the home page, description: "Two or three sentences, in the third person.", type: text }
+      - { name: coverage, label: Newspapers in the moving 'Coverage' line on the home page, type: string, list: true }
+      - { name: coverage_tv, label: TV channels in the moving 'Coverage' line (shown with a TV label), type: string, list: true }
+      - { name: email, label: Email (shown only on the Contact page), type: string }
+      - { name: phone, label: Number (shown only on the Contact page), type: string }
+      - { name: linkedin, label: LinkedIn link (shown only on the Contact page), type: string }
+      - { name: x_handle, label: "X (Twitter) username, without @ (shown on the Contact page)", type: string }
+      - { name: show_x_timeline, label: Try to show your X timeline, description: "X's timeline widget often fails for visitors who aren't logged in to X. Posts listed under 'Posts from X to show' are more reliable.", type: boolean }
+      - { name: instagram, label: Instagram link (shown only on the Contact page), type: string }
+      - { name: youtube, label: YouTube channel link (shown only on the Contact page), type: string }
+      - { name: podcast_name, label: Podcast name, type: string }
+      - { name: podcast_tagline, label: Podcast tagline, type: string }
+      - { name: podcast_text, label: Podcast description, type: text }
+      - { name: podcast_url, label: Podcast link (optional), type: string }
+
+  - name: about
+    label: About page (text and CV)
+    type: file
+    path: src/_data/about.json
+    fields:
+      - { name: headline, label: Page heading, type: string }
+      - { name: banner_caption, label: Caption on the wide photo, type: string }
+      - { name: intro, label: About paragraphs, description: "Written in the third person. Wrap titles in *stars* for italics.", type: text, list: true }
+      - name: sections
+        label: CV sections
+        description: "Each section (Education, Internships and so on) has its own entries. Drag to reorder."
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Section heading, type: string }
+          - name: items
+            label: Entries
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: org, label: Organisation and place, type: string }
+              - { name: period, label: Dates, description: "For example: October 2026, or 2025 – present", type: string }
+              - { name: details, label: Detail lines, type: text, list: true }
+
+  - name: spiritualityPage
+    label: My Experiences with God page (heading)
+    type: file
+    path: src/_data/spiritualityPage.json
+    fields:
+      - { name: title, label: Heading, type: string }
+      - { name: intro, label: Introduction, type: text }
+
+  - name: book
+    label: Book page
+    type: file
+    path: src/_data/book.json
+    fields:
+      - { name: title, label: Title, type: string }
+      - { name: subtitle, label: Subtitle, type: string }
+      - { name: cover, label: Cover image, type: image }
+      - { name: cover_large, label: Cover image (large, optional), type: image }
+      - { name: summary, label: One-sentence summary, type: text }
+      - { name: overview, label: Overview paragraphs, type: text, list: true }
+      - { name: foreword, label: Foreword by, type: string }
+      - name: details
+        label: Details
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Label, type: string }
+          - { name: value, label: Value, type: string }
+      - name: buy
+        label: Where to buy
+        type: object
+        list: true
+        fields:
+          - { name: store, label: Store, type: string }
+          - { name: url, label: Link, type: string }
+      - name: gallery
+        label: Photographs
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Image, type: image }
+          - { name: alt, label: Description for screen readers, type: string }
+          - { name: caption, label: Caption (optional), type: string }
+          - { name: wide, label: Full width, type: boolean }

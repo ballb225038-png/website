@@ -1,0 +1,40 @@
+---
+layout: layouts/base.njk
+title: The NUJS Podcast
+permalink: /podcast/
+description: The NUJS Podcast, founded and convened by Sanjay Senthilnathan at WBNUJS, Kolkata. The law behind India's headlines.
+---
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker" data-reveal>Podcast</p>
+    <h1 class="h-page" data-reveal style="--d:.05s">{{ site.podcast_name }}</h1>
+    <p class="lede" data-reveal style="--d:.1s">Founded and convened by {{ site.name }} at WBNUJS, Kolkata.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="podcast" data-reveal>
+      <div>
+        <p class="kicker">About the podcast</p>
+        <h2>{{ site.podcast_tagline }}</h2>
+        <p>{{ site.podcast_text }}</p>
+        {% if site.podcast_url %}<a class="btn btn-primary" href="{{ site.podcast_url }}" target="_blank" rel="noopener">Listen on YouTube</a>{% endif %}
+      </div>
+      <div class="wave" aria-hidden="true">
+        {% for h in [30,55,80,45,95,60,35,75,100,50,70,40,85,55,30,65,90,45,25] %}<i style="--h:{{ h }};--dl:-{{ (loop.index0 * 0.13) | round(2) }}s"></i>{% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="episodes">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="kicker">YouTube</p><h2 class="h-sec">Episodes</h2></div></div>
+    {% if podcast.length %}
+    <div class="videos">{% for v in podcast | sortByDate %}{% include "partials/video.njk" %}{% endfor %}</div>
+    {% else %}
+    <div class="empty"><h3>Episodes</h3><p>Episodes will be listed here as they are released.</p></div>
+    {% endif %}
+  </div>
+</section>

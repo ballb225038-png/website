@@ -1,0 +1,66 @@
+{
+  "title": "The Dravidian Phoenix",
+  "subtitle": "The Inside Story of Tamil Nadu's Longest-Ruling Party",
+  "cover": "/assets/img/book-cover-500.webp",
+  "cover_large": "/assets/img/book-cover-750.webp",
+  "summary": "A history of the All India Anna Dravida Munnetra Kazhagam (AIADMK) across three eras of leadership, examining the party’s welfare policies, its record in administration and its organisation. Sanjay Senthilnathan wrote it at the age of nineteen.",
+  "overview": [
+    "The All India Anna Dravida Munnetra Kazhagam (AIADMK) has governed Tamil Nadu for more than three decades. On several occasions it has been regarded as finished, after the death of a leader or a heavy electoral defeat, and on each occasion it has returned to office.",
+    "*The Dravidian Phoenix* traces the party’s history across three eras of leadership. It examines the welfare policies introduced by its governments, the administrative arrangements through which those policies were delivered, and the grassroots organisation that sustained the party in opposition.",
+    "The research draws on conversations across Tamil Nadu with journalists, Members of Parliament and of the Legislative Assembly, former ministers and party workers from across the political spectrum, and on the archival material they shared. Each chapter opens with a verse from a song from the films of M.G. Ramachandran.",
+    "The book considers how a political party rebuilds itself after defeat, and what the AIADMK’s record shows about governance in Tamil Nadu. It was released by Edappadi K. Palaniswami on 17 October 2026, the AIADMK’s 55th Foundation Day."
+  ],
+  "foreword": "Edappadi K. Palaniswami, former Chief Minister of Tamil Nadu",
+  "details": [
+    {
+      "label": "Publisher",
+      "value": "Notion Press"
+    },
+    {
+      "label": "Published",
+      "value": "15 October 2026"
+    },
+    {
+      "label": "Length",
+      "value": "116 pages"
+    },
+    {
+      "label": "ISBN",
+      "value": "979-8906438799"
+    },
+    {
+      "label": "Formats",
+      "value": "Paperback, hardcover and audiobook"
+    }
+  ],
+  "buy": [
+    {
+      "store": "Amazon.in",
+      "url": "https://www.amazon.in/dp/B0HN55QQ33"
+    },
+    {
+      "store": "Flipkart",
+      "url": "https://www.flipkart.com/the-dravidian-phoenix/p/itm801e1690348df"
+    },
+    {
+      "store": "Notion Press",
+      "url": "https://notionpress.com/in/read/the-dravidian-phoenix"
+    },
+    {
+      "store": "Amazon.com",
+      "url": "https://www.amazon.com/dp/B0HN55QQ33"
+    },
+    {
+      "store": "Amazon.co.uk",
+      "url": "https://www.amazon.co.uk/dp/B0HN55QQ33"
+    }
+  ],
+  "gallery": [
+    {
+      "image": "/assets/img/with-book-1200.webp",
+      "alt": "Sanjay Senthilnathan holding a copy of The Dravidian Phoenix",
+      "caption": "Photograph: V. Umesh Kumar, The Hindu",
+      "wide": false
+    }
+  ]
+}

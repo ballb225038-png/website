@@ -1,0 +1,47 @@
+[
+  {
+    "outlet": "The New Indian Express",
+    "title": "19 year old Sanjay Senthilnathan publishes concise history of AIADMK",
+    "date": "2026-11-12",
+    "language": "English",
+    "url": "https://www.newindianexpress.com/lifestyle/books/2026/Nov/12/19-year-old-sanjay-senthilnathan-publishes-concise-history-of-aiadmk",
+    "note": "Report on the publication of The Dravidian Phoenix.",
+    "featured": false
+  },
+  {
+    "outlet": "The Hindu",
+    "title": "Law student pens down concise history of AIADMK",
+    "date": "2026-10-18",
+    "language": "English",
+    "url": "https://www.thehindu.com/news/national/tamil-nadu/law-student-pens-down-concise-history-of-aiadmk/article71592604.ece",
+    "note": "Report by Dennis S. Jesudasan on the book and the research behind it.",
+    "featured": true
+  },
+  {
+    "outlet": "Daily Thanthi",
+    "title": "The Dravidian Phoenix released by Edappadi K. Palaniswami at the AIADMK’s 55th anniversary event",
+    "date": "2026-10-17",
+    "language": "Tamil",
+    "url": "https://www.dailythanthi.com/news/tamilnadu/aiadmks-55th-anniversary-edappadi-palaniswami-wishes-the-volunteers",
+    "note": "Report on the anniversary event, including the release of the book.",
+    "featured": false
+  },
+  {
+    "outlet": "Dinakaran",
+    "title": "Report on the AIADMK anniversary celebrations and the release of The Dravidian Phoenix",
+    "date": "2026-10-17",
+    "language": "Tamil",
+    "url": "https://www.dinakaran.com/news/event_phoenix_aiadmk_edappadipalaniswami_speech",
+    "note": "",
+    "featured": false
+  },
+  {
+    "outlet": "The Economic Times",
+    "title": "A lamp, a prayer: Vijay broke the DMK–AIADMK duopoly, but the Thiruparankundram deepam controversy and Stalin’s attack have put his Dravidian credentials to the test",
+    "date": "",
+    "language": "English",
+    "url": "https://m.economictimes.com/news/politics-and-nation/a-lamp-a-prayer-vijay-broke-dmk-aiadmk-duopoly-but-thiruparankundram-deepam-controversy-stalins-attack-have-put-his-dravidian-credentials-to-test/articleshow/136258555.cms",
+    "note": "",
+    "featured": false
+  }
+]

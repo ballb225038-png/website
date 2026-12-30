@@ -1,0 +1,12 @@
+{% if site.x_handle %}
+{% if xposts.length or site.show_x_timeline %}
+<div class="x-posts" data-reveal style="--d:.1s">
+  {% for p in xposts %}
+  <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><a class="x-fallback" href="{{ p.url }}" target="_blank" rel="noopener">View this post on X</a></blockquote>
+  {% endfor %}
+  {% if site.show_x_timeline %}
+  <a class="twitter-timeline x-fallback" data-theme="dark" data-chrome="noheader nofooter noborders transparent" data-tweet-limit="3" data-dnt="true" href="https://twitter.com/{{ site.x_handle }}">See the latest posts from @{{ site.x_handle }} on X</a>
+  {% endif %}
+</div>
+{% endif %}
+{% endif %}

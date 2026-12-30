@@ -1,0 +1,20 @@
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div>
+        {% set sigClass = "sig" %}{% include "partials/signature.njk" %}
+        <p>Student of law, WBNUJS, Kolkata.<br>Author, <em>{{ book.title }}</em> (Notion Press, 2026).</p>
+      </div>
+      <div class="ftr-pages">
+        <h4>Pages</h4>
+        <ul>
+          {% for l in menu %}<li><a href="{{ l.url }}">{{ l.label }}</a></li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="ftr-bottom">
+      <span>© {{ env.year }} {{ site.name }}</span>
+      <span>sanjaysenthilnathan.com</span>
+    </div>
+  </div>
+</footer>

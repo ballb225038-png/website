@@ -1,0 +1,27 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: collections.topics
+  size: 1
+  alias: topic
+permalink: "/blog/topics/{{ topic.slug }}/"
+eleventyComputed:
+  title: "Blog: {{ topic.name }}"
+  description: "Blog posts by Sanjay Senthilnathan on {{ topic.name }}."
+---
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker" data-reveal><a href="/blog/">Blog</a></p>
+    <h1 class="h-page" data-reveal style="--d:.05s">{{ topic.name }}</h1>
+    <p class="lede" data-reveal style="--d:.1s">{{ topic.posts.length }} {{ "post" if topic.posts.length == 1 else "posts" }}, newest first.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    {% set showSearch = false %}{% include "partials/blog-tools.njk" %}
+    <div class="posts">
+      {% for post in topic.posts %}{% set lead = loop.first and topic.posts.length > 2 %}{% include "partials/post-card.njk" %}{% endfor %}
+    </div>
+  </div>
+</section>

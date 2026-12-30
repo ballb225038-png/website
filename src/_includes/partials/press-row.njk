@@ -1,0 +1,9 @@
+<article class="press-row" data-reveal>
+  <div class="outlet">{{ item.outlet }}</div>
+  <div>
+    <h3><a href="{{ item.url }}" rel="noopener" target="_blank">{{ item.title }}</a></h3>
+    {% if item.note %}<p>{{ item.note }}</p>{% endif %}
+  </div>
+  <div class="when">{% if item.language and item.language != "English" %}<span class="chip">{{ item.language }}</span>{% endif %}{% if item.date %}<time datetime="{{ item.date | date('iso') }}">{{ item.date | date('mon') }}</time>{% endif %}</div>
+  <svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+</article>

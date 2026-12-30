@@ -1,0 +1,54 @@
+---
+layout: layouts/base.njk
+title: My Experiences with God
+permalink: /my-experiences-with-god/
+theme: divine
+bodyClass: divine-index
+description: Personal reflections by Sanjay Senthilnathan on faith, temples, pilgrimages and the presence of God.
+---
+{% set list = collections.spirituality %}
+<div class="dv-top"><div class="dv-garland" aria-hidden="true"></div></div>
+
+<section class="dv-hero">
+  <div class="wrap">
+    <h1 class="dv-title dv-gold-text" data-reveal style="--d:.05s">{{ spiritualityPage.title }}</h1>
+    <p class="dv-intro" data-reveal style="--d:.1s">{{ spiritualityPage.intro }}</p>
+  </div>
+  <div class="dv-scene" data-reveal style="--d:.15s">
+    <img class="dv-temple" src="/assets/img/temple.svg" alt="" width="1600" height="406" decoding="async" fetchpriority="high">
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="dv-head"><span class="rule" aria-hidden="true"></span>{% include "partials/divine/lamp.njk" %}<h2>Blog</h2>{% include "partials/divine/lamp.njk" %}<span class="rule r" aria-hidden="true"></span></div>
+    {% if collections.spiritTopics.length > 1 %}
+    <div class="dv-filters" role="group" aria-label="Filter by topic">
+      <button type="button" data-tfilter="all" aria-pressed="true">All</button>
+      {% for t in collections.spiritTopics %}<button type="button" data-tfilter="{{ t.slug }}" aria-pressed="false">{{ t.name }}</button>{% endfor %}
+    </div>
+    {% endif %}
+    {% if list.length %}
+    <div class="dv-grid">
+      {% for post in list %}
+      <article class="dv-card" data-topic="{{ (post.data.topic or 'Reflections') | slug }}" data-reveal style="--d:{{ (loop.index0 % 3) * 0.06 }}s">
+        <div class="dv-arch">
+          {% if post.data.image %}<img src="{{ post.data.image }}" alt="" loading="lazy" decoding="async">
+          {% else %}<div class="dv-ph">{% include "partials/divine/gopuram-mini.njk" %}</div>{% endif %}
+        </div>
+        <div class="dv-body">
+          <div class="dv-meta"><span class="dv-chip">{{ post.data.topic or "Reflections" }}</span><time datetime="{{ post.date | date('iso') }}">{{ post.date | date('long') }}</time>{% if post.data.draft %}<span class="dv-chip sample">Sample</span>{% endif %}</div>
+          <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+          {% if post.data.summary %}<p>{{ post.data.summary }}</p>{% endif %}
+          <span class="dv-read" aria-hidden="true">Read <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="dv-empty">{% include "partials/divine/lamp.njk" %}<h3>Blog</h3><p>Reflections will be published here.</p></div>
+    {% endif %}
+  </div>
+</section>
+
+<div class="dv-end"><div class="dv-band" aria-hidden="true"></div></div>

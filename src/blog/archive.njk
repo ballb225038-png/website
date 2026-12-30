@@ -1,0 +1,36 @@
+---
+layout: layouts/base.njk
+title: Archive
+permalink: /blog/archive/
+description: Every blog post by Sanjay Senthilnathan, by year and month.
+---
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker" data-reveal><a href="/blog/">Blog</a></p>
+    <h1 class="h-page" data-reveal style="--d:.05s">Archive</h1>
+    <p class="lede" data-reveal style="--d:.1s">All blog posts, arranged by year and month.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    {% set showSearch = false %}{% include "partials/blog-tools.njk" %}
+    {% if collections.posts.length %}
+    <div class="archive">
+      {% for y in collections.posts | byYearMonth %}
+      <div data-reveal>
+        <h2>{{ y.year }}</h2>
+        {% for m in y.months %}
+        <div class="arch-month">
+          <h3>{{ m.month }}</h3>
+          <ul>{% for p in m.posts %}<li><a href="{{ p.url }}">{{ p.data.title }}</a><span>{{ p.data.topic }}{% if p.data.draft %} · sample{% endif %}</span></li>{% endfor %}</ul>
+        </div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty"><h3>Nothing here yet.</h3><p>Posts will be listed here by date.</p></div>
+    {% endif %}
+  </div>
+</section>

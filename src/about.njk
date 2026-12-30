@@ -1,0 +1,51 @@
+---
+layout: layouts/base.njk
+title: About
+permalink: /about/
+description: The education, publication, research, moot court competitions, internships and positions of responsibility of Sanjay Senthilnathan.
+---
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker" data-reveal>About</p>
+    <h1 class="h-page" data-reveal style="--d:.05s">{{ about.headline }}</h1>
+  </div>
+</section>
+
+<div class="wrap" data-reveal>
+  <figure class="banner">
+    <img src="/assets/img/hong-kong-1600.webp" srcset="/assets/img/hong-kong-1100.webp 1100w, /assets/img/hong-kong-1600.webp 1600w" sizes="(max-width: 1240px) 100vw, 1240px" alt="Sanjay Senthilnathan in Hong Kong" width="1600" height="900">
+    {% if about.banner_caption %}<figcaption>{{ about.banner_caption }}</figcaption>{% endif %}
+  </figure>
+</div>
+
+<section class="section">
+  <div class="wrap about-intro">
+    <div class="prose-lg" data-reveal>{% for p in about.intro %}<p>{{ p | mdInline | safe }}</p>{% endfor %}</div>
+    <nav class="cv-index" aria-label="Curriculum vitae" data-reveal>
+      <p class="cv-index-h">Curriculum vitae</p>
+      <ul>{% for s in about.sections %}<li><a href="#{{ s.title | slug }}">{{ s.title }}</a></li>{% endfor %}</ul>
+    </nav>
+  </div>
+</section>
+
+<section class="section cv-wrap">
+  <div class="wrap cv">
+    {% for s in about.sections %}
+    <div class="cv-block" id="{{ s.title | slug }}">
+      <h2 class="cv-h" data-reveal>{{ s.title }}</h2>
+      <ol class="cv-list">
+        {% for it in s.items %}
+        <li class="cv-item" data-reveal>
+          <div class="cv-when">{{ it.period }}</div>
+          <div>
+            <h3>{{ it.title | mdInline | safe }}</h3>
+            {% if it.org %}<p class="cv-org">{{ it.org }}</p>{% endif %}
+            {% if it.details and it.details.length %}<ul class="cv-det">{% for d in it.details %}<li>{{ d | mdInline | safe }}</li>{% endfor %}</ul>{% endif %}
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+    {% endfor %}
+  </div>
+</section>

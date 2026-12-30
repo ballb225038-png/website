@@ -1,0 +1,58 @@
+---
+layout: layouts/base.njk
+title: Contact
+permalink: /contact/
+description: Contact details for Sanjay Senthilnathan.
+---
+<section class="page-hero">
+  <div class="wrap">
+    <h1 class="h-page" data-reveal style="--d:.05s">Contact</h1>
+    <p class="lede" data-reveal style="--d:.1s">Sanjay Senthilnathan may be contacted through any of the following.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="methods methods-2">
+      <div class="method" data-reveal>
+        <small>Email</small>
+        <b><a href="mailto:{{ site.email }}">{{ site.email }}</a></b>
+        <button class="copy" type="button" data-copy="{{ site.email }}">Copy</button>
+      </div>
+      {% if site.phone %}
+      <div class="method" data-reveal style="--d:.05s">
+        <small>Number</small>
+        <b><a href="tel:{{ site.phone | digits }}">{{ site.phone }}</a></b>
+        <button class="copy" type="button" data-copy="{{ site.phone }}">Copy</button>
+      </div>
+      {% endif %}
+      {% if site.linkedin %}
+      <div class="method" data-reveal style="--d:.1s">
+        <small>LinkedIn</small>
+        <b><a href="{{ site.linkedin }}" target="_blank" rel="noopener">{{ site.name }}</a></b>
+        <span class="pill" aria-hidden="true">View profile</span>
+      </div>
+      {% endif %}
+      {% if site.x_handle %}
+      <div class="method" data-reveal style="--d:.15s">
+        <small>X (Twitter)</small>
+        <b><a href="https://x.com/{{ site.x_handle }}" target="_blank" rel="noopener">@{{ site.x_handle }}</a></b>
+        <span class="pill" aria-hidden="true">Follow</span>
+      </div>
+      {% endif %}
+      {% if site.instagram %}
+      <div class="method" data-reveal style="--d:.2s">
+        <small>Instagram</small>
+        <b><a href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram</a></b>
+      </div>
+      {% endif %}
+      {% if site.youtube %}
+      <div class="method" data-reveal style="--d:.2s">
+        <small>YouTube</small>
+        <b><a href="{{ site.youtube }}" target="_blank" rel="noopener">YouTube</a></b>
+      </div>
+      {% endif %}
+    </div>
+    {% include "partials/x-posts.njk" %}
+  </div>
+</section>

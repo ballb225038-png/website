@@ -1,0 +1,54 @@
+---
+layout: layouts/base.njk
+---
+{% set nb = collections.spirituality | neighbours(page.url) %}
+<div class="progress" aria-hidden="true"></div>
+<div class="dv-top"><div class="dv-garland" aria-hidden="true"></div></div>
+<article>
+  <header class="dv-article-head">
+    <div class="narrow">
+      <a class="dv-back" href="/my-experiences-with-god/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>{{ spiritualityPage.title }}</a>
+      <div class="dv-meta">
+        <span class="dv-chip">{{ topic or "Reflections" }}</span>
+        <time datetime="{{ page.date | date('iso') }}">{{ page.date | date('long') }}</time>
+        <span>·</span>
+        <span>{{ content | readingTime }} min read</span>
+        {% if draft %}<span class="dv-chip sample">Sample post · not on the live site</span>{% endif %}
+      </div>
+      <h1 class="dv-gold-text">{{ title }}</h1>
+      {% if summary %}<p class="dv-standfirst">{{ summary }}</p>{% endif %}
+      <div class="dv-divider" aria-hidden="true"><span class="rule"></span>{% include "partials/divine/lamp.njk" %}<span class="rule r"></span></div>
+    </div>
+  </header>
+  {% if image %}<figure class="dv-cover"><div class="frame"><img src="{{ image }}" alt=""></div></figure>{% endif %}
+  <div class="narrow">
+    <div class="prose">
+      {{ content | safe }}
+    </div>
+
+    <div class="share">
+      <span>Share</span>
+      <a class="btn btn-ghost btn-sm" href="https://x.com/intent/post?text={{ title | enc }}&url={{ (site.url ~ page.url) | enc }}" target="_blank" rel="noopener">X</a>
+      <a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/sharing/share-offsite/?url={{ (site.url ~ page.url) | enc }}" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost btn-sm" href="https://wa.me/?text={{ (title ~ ' ' ~ site.url ~ page.url) | enc }}" target="_blank" rel="noopener">WhatsApp</a>
+      <button class="btn btn-ghost btn-sm" type="button" data-copy="{{ site.url }}{{ page.url }}">Copy link</button>
+    </div>
+
+    <div class="author">
+      <img src="/assets/img/portrait-560.webp" alt="" width="76" height="76" loading="lazy">
+      <div>
+        <b>{{ site.name }}</b>
+        <p>Student of law at WBNUJS, Kolkata, and author of <a href="/book/" style="color:var(--ink-2);text-decoration:underline;text-underline-offset:3px">The Dravidian Phoenix</a> (Notion Press, 2026).</p>
+      </div>
+    </div>
+
+    {% if nb.newer or nb.older %}
+    <nav class="pager" aria-label="More posts">
+      {% if nb.older %}<a class="prev" href="{{ nb.older.url }}"><small>Previous</small><b>{{ nb.older.data.title }}</b></a>{% endif %}
+      {% if nb.newer %}<a class="next" href="{{ nb.newer.url }}"><small>Next</small><b>{{ nb.newer.data.title }}</b></a>{% endif %}
+    </nav>
+    {% endif %}
+  </div>
+</article>
+<div class="dv-end"><div class="dv-band" aria-hidden="true"></div></div>
+<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"BlogPosting","headline":title,"datePublished":page.date | date('iso'),"author":{"@type":"Person","name":site.name,"url":site.url},"url":site.url ~ page.url,"description":summary or ""} | json | safe }}</script>

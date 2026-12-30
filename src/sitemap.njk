@@ -1,0 +1,19 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for p in ["/", "/about/", "/book/", "/blog/", "/blog/archive/", "/my-experiences-with-god/", "/podcast/", "/press-and-interviews/", "/contact/"] %}
+  <url><loc>{{ site.url }}{{ p }}</loc></url>
+{%- endfor %}
+{%- for t in collections.topics %}
+  <url><loc>{{ site.url }}/blog/topics/{{ t.slug }}/</loc></url>
+{%- endfor %}
+{%- for post in collections.spirituality %}
+  <url><loc>{{ site.url }}{{ post.url }}</loc><lastmod>{{ post.date | date('iso') }}</lastmod></url>
+{%- endfor %}
+{%- for post in collections.posts %}
+  <url><loc>{{ site.url }}{{ post.url }}</loc><lastmod>{{ post.date | date('iso') }}</lastmod></url>
+{%- endfor %}
+</urlset>

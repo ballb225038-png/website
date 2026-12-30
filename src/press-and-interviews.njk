@@ -1,0 +1,65 @@
+---
+layout: layouts/base.njk
+title: Press and Interviews
+permalink: /press-and-interviews/
+description: Press coverage of Sanjay Senthilnathan and The Dravidian Phoenix, and recorded interviews.
+---
+{% set list = press | featuredFirst %}
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker" data-reveal>Coverage</p>
+    <h1 class="h-page" data-reveal style="--d:.05s">Press and Interviews</h1>
+    <p class="lede" data-reveal style="--d:.1s">Reports in the press and recorded interviews. Articles open on the publisher’s website.</p>
+    <nav class="jump" aria-label="On this page" data-reveal style="--d:.15s">
+      <a href="#press">Press</a>
+      <a href="#interviews">Interviews</a>
+    </nav>
+  </div>
+</section>
+{% set coverageLink = false %}{% set coverageLabel = "Featured in" %}{% include "partials/coverage.njk" %}
+
+<section class="section anchor" id="press">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="kicker">Press</p><h2 class="h-sec">In the press</h2></div></div>
+    {% if list.length %}
+      {% set top = list[0] %}
+      <article class="press-feature" data-reveal>
+        <div>
+          <div class="outlet">{{ top.outlet }}</div>
+          <h3><a href="{{ top.url }}" target="_blank" rel="noopener">{{ top.title }}</a></h3>
+          {% if top.note %}<p class="mute" style="margin:18px 0 0;max-width:60ch">{{ top.note }}</p>{% endif %}
+        </div>
+        <div class="when mute" style="display:flex;gap:10px;align-items:center;white-space:nowrap">{% if top.language and top.language != "English" %}<span class="chip">{{ top.language }}</span>{% endif %}{% if top.date %}<time datetime="{{ top.date | date('iso') }}">{{ top.date | date('long') }}</time>{% endif %}</div>
+      </article>
+      {% if list.length > 1 %}
+      <div class="press-list">
+        {% for item in list %}{% if not loop.first %}{% include "partials/press-row.njk" %}{% endif %}{% endfor %}
+      </div>
+      {% endif %}
+    {% else %}
+      <div class="empty"><h3>Press</h3><p>Coverage will be listed here.</p></div>
+    {% endif %}
+  </div>
+</section>
+
+{% if site.coverage_tv.length %}
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="tv-row" data-reveal>
+      <span class="label">On television</span>
+      <ul>{% for o in site.coverage_tv %}<li>{{ o }}<span class="tv">TV</span></li>{% endfor %}</ul>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section anchor" id="interviews">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="kicker">Interviews</p><h2 class="h-sec">Interviews and recordings</h2></div></div>
+    {% if interviews.length %}
+    <div class="videos">{% for v in interviews %}{% include "partials/video.njk" %}{% endfor %}</div>
+    {% else %}
+    <div class="empty"><h3>Interviews</h3><p>Recordings will be listed here.</p></div>
+    {% endif %}
+  </div>
+</section>

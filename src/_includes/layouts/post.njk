@@ -1,0 +1,60 @@
+---
+layout: layouts/base.njk
+---
+{% set nb = collections.posts | neighbours(page.url) %}
+{% set rel = collections.posts | related(topic, page.url, 3) %}
+<div class="progress" aria-hidden="true"></div>
+<article>
+  <header class="article-head">
+    <div class="narrow">
+      <div class="meta" data-reveal>
+        <a class="chip chip-red" href="/blog/topics/{{ topic | slug }}/">{{ topic }}</a>
+        <time datetime="{{ page.date | date('iso') }}">{{ page.date | date('long') }}</time>
+        <span>·</span>
+        <span>{{ content | readingTime }} min read</span>
+        {% if draft %}<span class="chip sample">Sample post · not on the live site</span>{% endif %}
+      </div>
+      <h1 data-reveal style="--d:.05s">{{ title }}</h1>
+      {% if summary %}<p class="standfirst" data-reveal style="--d:.1s">{{ summary }}</p>{% endif %}
+    </div>
+  </header>
+  {% if image %}<figure class="article-cover" data-reveal><img src="{{ image }}" alt=""></figure>{% endif %}
+  <div class="narrow">
+    <div class="prose" data-reveal>
+      {{ content | safe }}
+    </div>
+
+    <div class="share">
+      <span>Share</span>
+      <a class="btn btn-ghost btn-sm" href="https://x.com/intent/post?text={{ title | enc }}&url={{ (site.url ~ page.url) | enc }}" target="_blank" rel="noopener">X</a>
+      <a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/sharing/share-offsite/?url={{ (site.url ~ page.url) | enc }}" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost btn-sm" href="https://wa.me/?text={{ (title ~ ' ' ~ site.url ~ page.url) | enc }}" target="_blank" rel="noopener">WhatsApp</a>
+      <button class="btn btn-ghost btn-sm" type="button" data-copy="{{ site.url }}{{ page.url }}">Copy link</button>
+    </div>
+
+    <div class="author">
+      <img src="/assets/img/portrait-560.webp" alt="" width="76" height="76" loading="lazy">
+      <div>
+        <b>{{ site.name }}</b>
+        <p>Student of law at WBNUJS, Kolkata, and author of <a href="/book/" style="color:var(--ink-2);text-decoration:underline;text-underline-offset:3px">The Dravidian Phoenix</a> (Notion Press, 2026). <a href="/about/" style="color:var(--ink-2);text-decoration:underline;text-underline-offset:3px">About</a></p>
+      </div>
+    </div>
+
+    {% if nb.newer or nb.older %}
+    <nav class="pager" aria-label="More posts">
+      {% if nb.older %}<a class="prev" href="{{ nb.older.url }}"><small>Previous</small><b>{{ nb.older.data.title }}</b></a>{% endif %}
+      {% if nb.newer %}<a class="next" href="{{ nb.newer.url }}"><small>Next</small><b>{{ nb.newer.data.title }}</b></a>{% endif %}
+    </nav>
+    {% endif %}
+  </div>
+</article>
+
+{% if rel.length %}
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="kicker">More on {{ topic }}</p><h2 class="h-sec">Further reading</h2></div><a class="more" href="/blog/">All posts</a></div>
+    <div class="posts">{% for post in rel %}{% set lead = false %}{% include "partials/post-card.njk" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"BlogPosting","headline":title,"datePublished":page.date | date('iso'),"author":{"@type":"Person","name":site.name,"url":site.url},"url":site.url ~ page.url,"description":summary or ""} | json | safe }}</script>

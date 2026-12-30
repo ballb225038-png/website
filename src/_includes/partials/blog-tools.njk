@@ -1,0 +1,14 @@
+<div class="tools">
+  <nav class="chips" aria-label="Topics">
+    <a href="/blog/"{% if page.url == "/blog/" %} aria-current="page"{% endif %}>All <small>{{ collections.posts.length }}</small></a>
+    {% for t in collections.topics %}<a href="/blog/topics/{{ t.slug }}/"{% if page.url == "/blog/topics/" ~ t.slug ~ "/" %} aria-current="page"{% endif %}>{{ t.name }} <small>{{ t.posts.length }}</small></a>{% endfor %}
+    <a href="/blog/archive/"{% if page.url == "/blog/archive/" %} aria-current="page"{% endif %}>By date</a>
+  </nav>
+  {% if showSearch %}
+  <label class="search">
+    <span class="sr">Search the blog</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Search posts" autocomplete="off">
+  </label>
+  {% endif %}
+</div>
