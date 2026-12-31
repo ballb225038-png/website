@@ -1,4 +1,4 @@
-// Posts in "My Experiences with God": their own dark, devotional design and address.
+// Posts in "Reflections on Faith": their own dark, devotional design and address.
 export default {
   layout: "layouts/divine-post.njk",
   theme: "divine",

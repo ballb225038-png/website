@@ -1,10 +1,10 @@
 ---
 layout: layouts/base.njk
-title: My Experiences with God
+title: Reflections on Faith
 permalink: /my-experiences-with-god/
 theme: divine
 bodyClass: divine-index
-description: Personal reflections by Sanjay Senthilnathan on faith, temples, pilgrimages and the presence of God.
+description: Personal reflections by Sanjay Senthilnathan on faith and spirituality.
 ---
 {% set list = collections.spirituality %}
 <div class="dv-top"><div class="dv-garland" aria-hidden="true"></div></div>
@@ -21,7 +21,7 @@ description: Personal reflections by Sanjay Senthilnathan on faith, temples, pil
 
 <section class="section">
   <div class="wrap">
-    <div class="dv-head"><span class="rule" aria-hidden="true"></span>{% include "partials/divine/lamp.njk" %}<h2>Blog</h2>{% include "partials/divine/lamp.njk" %}<span class="rule r" aria-hidden="true"></span></div>
+    <div class="dv-head"><span class="rule" aria-hidden="true"></span><h2>Blog</h2><span class="rule r" aria-hidden="true"></span></div>
     {% if collections.spiritTopics.length > 1 %}
     <div class="dv-filters" role="group" aria-label="Filter by topic">
       <button type="button" data-tfilter="all" aria-pressed="true">All</button>
@@ -46,7 +46,7 @@ description: Personal reflections by Sanjay Senthilnathan on faith, temples, pil
       {% endfor %}
     </div>
     {% else %}
-    <div class="dv-empty">{% include "partials/divine/lamp.njk" %}<h3>Blog</h3><p>Reflections will be published here.</p></div>
+    <div class="dv-empty"><h3>Blog</h3><p>Reflections will be published here.</p></div>
     {% endif %}
   </div>
 </section>

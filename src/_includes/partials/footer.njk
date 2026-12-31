@@ -2,7 +2,7 @@
   <div class="wrap">
     <div class="ftr-grid">
       <div>
-        {% set sigClass = "sig" %}{% include "partials/signature.njk" %}
+        <a class="ftr-home" href="/" aria-label="Sanjay Senthilnathan, home page">{% set sigClass = "sig" %}{% set sigHidden = true %}{% include "partials/signature.njk" %}{% set sigHidden = false %}</a>
         <p>Student of law, WBNUJS, Kolkata.<br>Author, <em>{{ book.title }}</em> (Notion Press, 2026).</p>
       </div>
       <div class="ftr-pages">

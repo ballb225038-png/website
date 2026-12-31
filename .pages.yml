@@ -53,9 +53,9 @@ content:
         description: Add pictures and links with the toolbar. A YouTube or X link on a line of its own becomes an embedded video or post.
         type: rich-text
 
-  # ---------------- My Experiences with God ----------------
+  # ---------------- Reflections on Faith ----------------
   - name: spirituality
-    label: My Experiences with God posts
+    label: Reflections on Faith posts
     type: collection
     path: src/spirituality
     exclude: [spirituality.11tydata.js]
@@ -267,7 +267,7 @@ content:
               - { name: details, label: Detail lines, type: text, list: true }
 
   - name: spiritualityPage
-    label: My Experiences with God page (heading)
+    label: Reflections on Faith page (heading)
     type: file
     path: src/_data/spiritualityPage.json
     fields:

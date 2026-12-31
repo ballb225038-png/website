@@ -7,7 +7,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <noscript><style>.sig-write .sig-ink,.sig-write .sig-flourish{mask:none}</style></noscript>
 <title>{% if title and page.url != "/" %}{{ title }} · {% endif %}{{ site.name }}</title>
-{% if env.preview %}<meta name="claude:search" content="A dark, premium personal website for a law student and author, with separate pages for About (text and CV), his book, a blog, a dark, devotional section called My Experiences with God drawn from South Indian temple architecture, garlands and lamps, a podcast page, press and interviews, and contact details. Visitors move between pages from a top menu, read blog posts by topic and date, and watch interviews. It looks like a formal editorial portfolio with an animated handwritten signature in place of a printed name.">{% endif %}
+{% if env.preview %}<meta name="claude:search" content="A dark, premium personal website for a law student and author, with separate pages for About (text and CV), his book, a blog, a dark, devotional section called Reflections on Faith drawn from South Indian temple architecture, garlands and lamps, a podcast page, press and interviews, and contact details. Visitors move between pages from a top menu, read blog posts by topic and date, and watch interviews. It looks like a formal editorial portfolio with an animated handwritten signature in place of a printed name.">{% endif %}
 <meta name="description" content="{{ description or site.description }}">
 <meta name="theme-color" content="#0a0a0b">
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">
@@ -19,6 +19,7 @@
 <meta property="og:image" content="{{ site.url }}/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 {% if site.x_handle %}<meta name="twitter:site" content="@{{ site.x_handle }}">{% endif %}
+<link rel="icon" href="/assets/img/site-icon-192.png" sizes="192x192" type="image/png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>

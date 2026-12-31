@@ -143,7 +143,7 @@
     });
   });
 
-  // My Experiences with God: filter posts by topic
+  // Reflections on Faith: filter posts by topic
   const tf = $$("[data-tfilter]");
   tf.forEach((b) =>
     b.addEventListener("click", () => {

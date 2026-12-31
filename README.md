@@ -7,8 +7,8 @@ Personal website of Sanjay Senthilnathan. It's a fast static site: there's no se
 | What | Where in the editor | File |
 |---|---|---|
 | Blog posts | Blog posts | `src/posts/*.md` |
-| My Experiences with God posts | My Experiences with God posts | `src/spirituality/*.md` |
-| Heading and introduction of that section | My Experiences with God page (heading) | `src/_data/spiritualityPage.json` |
+| Reflections on Faith posts | Reflections on Faith posts | `src/spirituality/*.md` |
+| Heading and introduction of that section | Reflections on Faith page (heading) | `src/_data/spiritualityPage.json` |
 | Podcast episodes (YouTube) | Podcast episodes (YouTube) | `src/_data/podcast.json` |
 | Press articles | Press (Press and Interviews page) | `src/_data/press.json` |
 | YouTube interviews | Interviews (Press and Interviews page) | `src/_data/interviews.json` |
@@ -17,7 +17,7 @@ Personal website of Sanjay Senthilnathan. It's a fast static site: there's no se
 | About text and CV (education, research, moots, internships, positions) | About page (text and CV) | `src/_data/about.json` |
 | Book page, buy links, cover, photographs | Book page | `src/_data/book.json` |
 
-**Pages on the site:** Home, About (text and CV), Book, Blog, My Experiences with God (in its own dark, devotional design drawn from South Indian temples: a mango-leaf thoranam, gopurams after those of Srirangam, coconut palms and lamps), Podcast, Press and Interviews, and Contact. Your email, number and LinkedIn appear only on the Contact page, which also has a place for your X (Twitter) username.
+**Pages on the site:** Home, About (text and CV), Book, Blog, Reflections on Faith (in its own dark, devotional design drawn from South Indian temples: a mango-leaf thoranam, gopurams after those of Srirangam, coconut palms and lamps), Podcast, Press and Interviews, and Contact. Your email, number and LinkedIn appear only on the Contact page, which also has a place for your X (Twitter) username.
 
 You never need to touch the design files (`src/_includes`, `src/assets`, `eleventy.config.js`).
 
@@ -79,9 +79,9 @@ If you already bought the domain through Netlify, open **Netlify → Domains →
 - **Topics:** posts are grouped by topic automatically. To add a new topic, open **Configuration** in Pages CMS and add it to the topic list.
 - **Sample posts:** the three sample posts are already hidden from the live site. Delete them whenever you like.
 
-**Write a post for My Experiences with God:** open **My Experiences with God posts** and add an entry. It works like a blog post: title, date, topic (Temples, Pilgrimages, Festivals, Scripture, Philosophy or Reflections), a one-line summary and an optional cover image, which appears in the golden arch at the top of the post and on its card. These posts appear only in that section, in its own design, never on the Blog page.
+**Write a post for Reflections on Faith:** open **Reflections on Faith posts** and add an entry. It works like a blog post: title, date, topic (Temples, Pilgrimages, Festivals, Scripture, Philosophy or Reflections), a one-line summary and an optional cover image, which appears in the golden arch at the top of the post and on its card. These posts appear only in that section, in its own design, never on the Blog page.
 
-**Pictures, links and videos in any post (Blog or My Experiences with God):**
+**Pictures, links and videos in any post (Blog or Reflections on Faith):**
 - **Pictures:** use the picture button in the toolbar. Pictures you upload are stored with the site. A picture on a line of its own is shown full width; if you give it a title, the title appears underneath as a caption.
 - **Links:** select words and use the link button. Links to other websites open in a new tab.
 - **YouTube and X:** paste a YouTube link or a link to a post on X on a line of its own, and it becomes an embedded video or post.
